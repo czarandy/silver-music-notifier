@@ -9,7 +9,7 @@ export default defineConfig({
     'cli/index': 'src/cli/index.ts',
   },
   format: ['esm'],
-  target: 'node22',
+  target: 'node24',
   platform: 'node',
   splitting: false,
   // Don't clean: tsup shares the dist/ root with Vite's dist/web, and a full

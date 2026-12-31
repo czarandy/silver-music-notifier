@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Music, Settings, Users, type LucideIcon} from 'lucide-react';
 import {
   AppShell,
+  Container,
   SideNav,
   SideNavHeading,
   SideNavSection,
@@ -50,7 +51,7 @@ export function App() {
       {/* Keep every panel mounted and just toggle visibility. Switching tabs
           then never remounts a panel, so there's no refetch or reset-to-loading
           flash, and in-progress state (e.g. unsaved Settings edits) is kept. */}
-      <div style={{maxWidth: 960, margin: '0 auto'}}>
+      <Container maxWidth={960}>
         {NAV.map(n => (
           <div
             key={n.id}
@@ -64,7 +65,7 @@ export function App() {
             {n.id === 'settings' && <SettingsPanel />}
           </div>
         ))}
-      </div>
+      </Container>
     </AppShell>
   );
 }

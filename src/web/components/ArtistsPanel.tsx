@@ -5,6 +5,7 @@ import {
   AutocompleteInput,
   Badge,
   Button,
+  createRemoteSearchSource,
   EmptyState,
   HStack,
   Item,
@@ -16,7 +17,6 @@ import {
   ListItem,
   Spinner,
   useToast,
-  type SearchSource,
   type StandardSearchableItem,
 } from 'silver-ui';
 import {api, type Artist, type ArtistSearchResult} from '../api.js';
@@ -78,25 +78,23 @@ export function ArtistsPanel() {
     return counts;
   }, [releases]);
 
-  const searchSource = useMemo<SearchSource<ArtistSearchItem>>(
-    () => ({
-      bootstrap: () => [],
-      search: async query => {
-        const q = query.trim();
-        if (q.length < 2) {
-          return [];
-        }
-        const results = await queryClient.fetchQuery({
-          queryKey: ['artistSearch', q],
-          queryFn: () => api.searchArtists(q),
-        });
-        return results.map(result => ({
-          id: result.mbid,
-          label: result.name,
-          auxiliaryData: result,
-        }));
-      },
-    }),
+  const searchSource = useMemo(
+    () =>
+      createRemoteSearchSource<ArtistSearchItem>(
+        async query => {
+          const q = query.trim();
+          const results = await queryClient.fetchQuery({
+            queryKey: ['artistSearch', q],
+            queryFn: () => api.searchArtists(q),
+          });
+          return results.map(result => ({
+            id: result.mbid,
+            label: result.name,
+            auxiliaryData: result,
+          }));
+        },
+        {debounceMs: 350, minQueryLength: 2},
+      ),
     [queryClient],
   );
 
@@ -187,7 +185,6 @@ export function ArtistsPanel() {
                 placeholder="Search by name…"
                 value={selectedSearchItem}
                 searchSource={searchSource}
-                debounceMs={350}
                 emptySearchResultsText="No MusicBrainz artists found"
                 onChange={item => {
                   setSelectedSearchItem(item);

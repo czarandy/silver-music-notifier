@@ -12,7 +12,7 @@ local web UI (built with [silver-ui](https://silver-ui.com)).
 npm install -g silver-music-notifier
 ```
 
-Requires Node 22+.
+Requires Node 24+.
 
 ## Usage
 

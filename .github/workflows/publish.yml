@@ -20,12 +20,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
 
-      # OIDC trusted publishing requires npm >= 11.5.1, newer than the npm
-      # bundled with Node 22. Upgrade the global npm used for the publish step.
+      # OIDC trusted publishing requires npm >= 11.5.1. Early Node 24 releases
+      # bundle an older npm, so upgrade the global npm used for the publish step.
       - run: npm install -g npm@latest
 
       - run: npm ci
